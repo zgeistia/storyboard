@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Job {
+  id           String   @id @default(cuid())
+  title        String
+  clientName   String
+  token        String   @unique
+  pin          String?
+  styleRefPath String?
+  pickOrder    String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  takes        Take[]
+}
+
+model Take {
+  id                String    @id @default(cuid())
+  jobId             String
+  job               Job       @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  number            Int
+  imagePath         String
+  styledPath        String?
+  hiresPath         String?
+  upscalePhotoPath  String?
+  upscaleStyledPath String?
+  selectedFrame     Int?
+  createdAt         DateTime  @default(now())
+  comments          Comment[]
+  versions          TakeVersion[]
+
+  @@unique([jobId, number])
+  @@index([jobId, number])
+}
+
+model TakeVersion {
+  id          String   @id @default(cuid())
+  takeId      String
+  take        Take     @relation(fields: [takeId], references: [id], onDelete: Cascade)
+  kind        String
+  path        String
+  extraPrompt String?
+  createdAt   DateTime @default(now())
+
+  @@index([takeId, kind, createdAt])
+}
+
+model Comment {
+  id        String   @id @default(cuid())
+  takeId    String
+  take      Take     @relation(fields: [takeId], references: [id], onDelete: Cascade)
+  frame     Int?
+  author    String   @default("cliente")
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([takeId])
+}
