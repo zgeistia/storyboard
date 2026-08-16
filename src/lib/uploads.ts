@@ -46,8 +46,8 @@ export async function deleteTakeImage(imagePath: string) {
   }
 }
 
-export function isUpload(value: FormDataEntryValue | null): value is Blob {
-  return !!value && typeof value === "object" && "arrayBuffer" in value && "size" in value && (value as Blob).size > 0;
+export function isUpload(value: FormDataEntryValue | null): value is File {
+  return !!value && typeof value === "object" && "arrayBuffer" in value && "size" in value && value.size > 0;
 }
 
 export async function saveBlob(relPath: string, file: Blob) {
