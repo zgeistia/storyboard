@@ -1,2 +1,5 @@
 [variables]
 DATABASE_URL = "file:./dev.db"
+
+[start]
+cmd = "npm start"

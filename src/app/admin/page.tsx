@@ -2,6 +2,8 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { DeleteJobButton } from "@/components/delete-job-button";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminPage() {
   const jobs = await db.job.findMany({
     orderBy: { createdAt: "desc" },

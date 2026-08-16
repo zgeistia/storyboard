@@ -11,6 +11,8 @@ import { JobPin } from "@/components/job-pin";
 import { DownloadAllButton } from "@/components/download-all-button";
 import { sortByPickOrder } from "@/lib/pick-order";
 
+export const dynamic = "force-dynamic";
+
 export default async function JobPage({
   params,
 }: {

@@ -4,6 +4,8 @@ import { db } from "@/lib/db";
 import { ClientGallery } from "@/components/client-gallery";
 import { PinForm } from "@/components/pin-form";
 
+export const dynamic = "force-dynamic";
+
 export default async function GalleryPage({
   params,
   searchParams,
